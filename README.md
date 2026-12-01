@@ -63,5 +63,5 @@ vérifie les opérations CRUD.
 1. IntelliJ → File → Open → `tp2-jpa`
 2. Lancer `Tp2JpaApplication`
 3. http://localhost:8085/products — console H2 : http://localhost:8085/h2-console
-   (JDBC URL `jdbc:h2:mem:products-db`, utilisateur `sa`, sans mot de passe)
+   (JDBC URL `jdbc:h2:mem:products-db`)
 
