@@ -20,7 +20,7 @@ class ProductRepositoryTest {
         assertThat(saved.getId()).isNotNull();
 
         assertThat(productRepository.findById(saved.getId())).isPresent();
-        assertThat(productRepository.findByNameContainsIgnoreCase("key")).hasSize(1);
+        assertThat(productRepository.findByNameContains("key")).hasSize(1);
 
         saved.setPrice(199);
         productRepository.save(saved);
