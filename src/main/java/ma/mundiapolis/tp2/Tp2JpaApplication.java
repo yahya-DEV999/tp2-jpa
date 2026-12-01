@@ -20,42 +20,25 @@ public class Tp2JpaApplication {
     CommandLineRunner start(ProductRepository productRepository) {
         return args -> {
             // 1. Ajouter des produits
-            productRepository.save(new Product(null, "Computer", 4500, 10));
-            productRepository.save(new Product(null, "Printer", 1200, 4));
-            productRepository.save(new Product(null, "Smartphone", 3200, 25));
-            productRepository.save(Product.builder().name("Smart Watch").price(900).quantity(7).build());
+            Product p1 = new Product(null,"Computer",3400,2);
+            Product p2 = new Product();
+            p2.setName("Printer");
+            p2.setPrice(1200);
+            p2.setQuantity(4);
+            Product p3 = Product.builder().name("Smart Watch").price(900).quantity(7).build();
+            productRepository.save(p1);
+            productRepository.save(p2);
+            productRepository.save(p3);
 
-            // 2. Consulter tous les produits
-            System.out.println("===== Tous les produits =====");
-            productRepository.findAll().forEach(System.out::println);
-
-            // 3. Consulter un produit
-            System.out.println("===== Produit id=1 =====");
-            Product product = productRepository.findById(1L).orElseThrow();
-            System.out.println(product);
-
-            // 4. Chercher des produits
-            System.out.println("===== Produits contenant 'smart' =====");
-            List<Product> found = productRepository.findByNameContainsIgnoreCase("smart");
-            found.forEach(System.out::println);
-
-            System.out.println("===== Produits avec prix > 2000 =====");
-            productRepository.findByPriceGreaterThan(2000).forEach(System.out::println);
-
-            System.out.println("===== Recherche JPQL '%er%' =====");
-            productRepository.search("%er%").forEach(System.out::println);
-
-            // 5. Mettre à jour un produit
-            product.setPrice(4200);
-            product.setQuantity(8);
-            productRepository.save(product);
-            System.out.println("===== Après mise à jour =====");
-            System.out.println(productRepository.findById(1L).orElseThrow());
-
-            // 6. Supprimer un produit
-            productRepository.deleteById(2L);
-            System.out.println("===== Après suppression du produit id=2 =====");
-            productRepository.findAll().forEach(System.out::println);
+            List<Product> products = productRepository.findAll();
+            products.forEach(p -> {
+                System.out.println(p.toString());
+            });
         };
     }
-}
+    }
+
+
+
+
+
